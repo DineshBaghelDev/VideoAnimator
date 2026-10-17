@@ -1,7 +1,12 @@
 node_modules
 dist
+build
 .DS_Store
 .env
+
+# Local AI service checkouts and downloaded model weights
+services/
+models/
 
 # Ignore the output video from Git but not videos you import into src/.
 out
