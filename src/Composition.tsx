@@ -27,12 +27,16 @@ export const MyComposition = () => {
       fps={30}
       width={1280}
       height={720}
+      defaultProps={{
+        title: "Create in motion.",
+        subtitle: "A starter timeline for film, animation, graphics, and sound.",
+      }}
       calculateMetadata={calculateMetadata}
     />
   );
 };
 
-export const MyComponent: React.FC<Props> = () => {
+export const MyComponent: React.FC<Props> = ({title, subtitle}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const progress = interpolate(frame, [0, 360], [0, 100], {
@@ -69,10 +73,10 @@ export const MyComponent: React.FC<Props> = () => {
 
           <div style={{transform: `translateY(${titleY}px)`, opacity: intro}}>
             <div style={{fontSize: 88, fontWeight: 800, letterSpacing: -4}}>
-              Create in motion.
+              {title}
             </div>
             <div style={{fontSize: 30, marginTop: 20, color: "#cbd5e1"}}>
-              A starter timeline for film, animation, graphics, and sound.
+              {subtitle}
             </div>
           </div>
 
